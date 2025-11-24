@@ -30,6 +30,12 @@ public class MovieService {
         return movieMapper.toDTOList(movieList);
     }
 
+    public MovieDTO findById(Integer id) {
+        Movie movie = movieRepo.findById(id).orElseThrow(() -> new NotFoundException("Movie not found"));
+
+        return movieMapper.toDTO(movie);
+    }
+
     public List<MovieDTO> searchByTitle(String title) {
         return movieMapper.toDTOList(movieRepo.findByTitleContainingIgnoreCase(title));
     }

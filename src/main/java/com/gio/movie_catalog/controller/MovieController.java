@@ -27,6 +27,11 @@ public class MovieController {
         return ResponseEntity.ok(movieService.getAllMovies());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<MovieDTO> findMovieById(@PathVariable Integer id) {
+        return ResponseEntity.ok(movieService.findById(id));
+    }
+
     @GetMapping("/search/title")
     public ResponseEntity<List<MovieDTO>> searchByTitle(@RequestParam String title) {
         return ResponseEntity.ok(movieService.searchByTitle(title));

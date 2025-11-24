@@ -11,6 +11,8 @@ public class MovieDTO {
     @NotEmpty
     private String title;
 
+    private Integer id;
+
     @NotEmpty
     private String director;
 
